@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="David Calderón Navarro">
+  <title>Ejercicio 6</title>
+</head>
+
+<body>
+  <h1>Ejercicio 6</h1>
+
+  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="320" height="320">
+    <filter id="combinado" x="-50%" y="-50%" width="220%" height="220%">
+
+      <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" result="turb" />
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="15" result="dist" />
+
+      <feOffset in="dist" dx="60" dy="60" result="copia" />
+      <feGaussianBlur in="dist" stdDeviation="5" result="blur2" />
+
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="sblur" />
+      <feOffset in="sblur" dx="2" dy="4" result="sombra" />
+
+      <feMerge>
+        <feMergeNode in="copia" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="sombra" />
+        <feMergeNode in="dist" />
+      </feMerge>
+
+    </filter>
+
+    <rect x="40" y="40" width="100" height="100" style="stroke:#000000; fill:green; filter:url(#combinado);" />
+    <rect x="40" y="40" width="100" height="100" style="stroke:#000000; fill:green;" />
+
+  </svg>
+
+</body>
+
+</html>

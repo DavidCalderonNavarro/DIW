@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="David Calderón Navarro">
+  <title>Ejercicio 3</title>
+</head>
+
+<body>
+  <h1>Ejercicio 3</h1>
+
+  <svg width="240" height="240" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+
+    <filter id="dropShadow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" />
+      <feOffset dx="2" dy="4" />
+
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode />
+      </feMerge>
+
+    </filter>
+
+    <rect x="15" y="25" width="90" height="65" fill="red" filter="url(#dropShadow)" />
+
+  </svg>
+  
+</body>
+
+</html>

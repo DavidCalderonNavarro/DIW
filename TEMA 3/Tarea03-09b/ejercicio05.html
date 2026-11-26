@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="David Calderón Navarro">
+  <title>Ejercicio 5</title>
+</head>
+
+<body>
+  
+  <h1>Ejercicio 5</h1>
+
+  <svg width="200" height="200" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+
+    <filter id="d1" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="2" seed="0" result="turbulence" />
+      <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="50" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    <circle cx="110" cy="110" r="80" style="filter:url(#d1)" />
+
+  </svg>
+  <figure>
+
+    <svg width="200" height="200" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"
+      xmlns:xlink="http://www.w3.org/1999/xlink">
+
+      <filter id="d2" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="0" result="turbulence" />
+        <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="50" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <circle cx="110" cy="110" r="80" style="filter:url(#d2)" />
+
+    </svg>
+    <figure>
+      <svg width="200" height="200" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink">
+        <filter id="d4" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="turbulence" baseFrequency="0.2" numOctaves="4" seed="0" result="turbulence" />
+          <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="50" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <circle cx="110" cy="110" r="80" style="filter:url(#d4)" />
+      </svg>
+      <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink">
+        <defs>
+          <radialGradient id="g1">
+            <stop offset="0%" style="stop-color:#dffda5;" />
+            <stop offset="50%" style="stop-color:orange;" />
+            <stop offset="100%" style="stop-color:#eddfa6;" />
+          </radialGradient>
+          <filter id="f1" x="0" y="0" width="100%" height="100%">
+            <feTurbulence baseFrequency="0.03, 0.02" seed="2" numOctaves="4" type="fractalNoise" result="ripples" />
+            <feComposite in="SourceGraphic" in2="ripples" operator="out" />
+          </filter>
+        </defs>
+        <rect width="200" height="200" fill="white" />
+        <circle cx="50%" cy="50%" r="35%" fill="url(#g1)" style="filter:url(#f1);" />
+      </svg>
+      <figure>
+        <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink">
+          <defs>
+            <radialGradient id="g2">
+              <stop offset="0%" style="stop-color:#dffda5;" />
+              <stop offset="50%" style="stop-color:orange;" />
+              <stop offset="100%" style="stop-color:#eddfa6;" />
+            </radialGradient>
+            <filter id="f2" x="0" y="0" width="100%" height="100%">
+              <feTurbulence baseFrequency="0.03, 0.02" seed="2" numOctaves="4" type="turbulence" result="ripples" />
+              <feComposite in="SourceGraphic" in2="ripples" operator="out" />
+            </filter>
+          </defs>
+          <rect width="200" height="200" fill="white" />
+          <circle cx="50%" cy="50%" r="35%" fill="url(#g2)" style="filter:url(#f2);" />
+        </svg>
+        <figure>
+          <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink">
+            <defs>
+              <radialGradient id="g3">
+                <stop offset="0%" style="stop-color:#dffda5;" />
+                <stop offset="50%" style="stop-color:orange;" />
+                <stop offset="100%" style="stop-color:#eddfa6;" />
+              </radialGradient>
+              <filter id="f3" x="0" y="0" width="100%" height="100%">
+                <feTurbulence baseFrequency="0.1, 0.1" seed="2" numOctaves="1" type="fractalNoise" result="ripples" />
+                <feComposite in="SourceGraphic" in2="ripples" operator="out" />
+              </filter>
+            </defs>
+            <rect width="200" height="200" fill="white" />
+            <circle cx="50%" cy="50%" r="35%" fill="url(#g3)" style="filter:url(#f3);" />
+          </svg>
+
+</body>
+
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="David Calderón Navarro">
+  <title>Ejercicio 1</title>
+</head>
+
+<body>
+  <h1>Ejercicio 1</h1>
+
+  <h2>2. Ejemplo completo (círculo normal, desenfocado y con sombra)</h2>
+  <svg width="450" height="180">
+    <defs>
+      <filter id="s2-desenfoque">
+        <feGaussianBlur stdDeviation="4" />
+      </filter>
+      <filter id="s2-sombra">
+        <feDropShadow dx="5" dy="5" stdDeviation="3" flood-color="black" flood-opacity="0.6" />
+      </filter>
+    </defs>
+    <circle cx="75" cy="80" r="40" fill="steelblue" />
+    <circle cx="220" cy="80" r="40" fill="steelblue" filter="url(#s2-desenfoque)" />
+    <circle cx="365" cy="80" r="40" fill="steelblue" filter="url(#s2-sombra)" />
+  </svg>
+
+  <h2>Ejemplo completo usando in y result</h2>
+  <svg width="200" height="200">
+    <defs>
+      <filter id="inres-sombra">
+        <!-- 1. Difuminar la imagen original -->
+        <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur" />
+        <!-- 2. Desplazar el difuminado -->
+        <feOffset in="blur" dx="4" dy="4" result="desplazado" />
+        <!-- 3. Combinar sombra + elemento original -->
+        <feBlend in="SourceGraphic" in2="desplazado" mode="normal" />
+      </filter>
+    </defs>
+    <rect x="40" y="40" width="100" height="100" fill="tomato" filter="url(#inres-sombra)" />
+  </svg>
+
+  <h2>Ejemplo 1 (feGaussianBlur)</h2>
+  <svg width="230" height="120" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <filter id="e1-blurMe">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
+    </filter>
+    <circle cx="60" cy="60" r="50" fill="green" />
+    <circle cx="170" cy="60" r="50" fill="green" filter="url(#e1-blurMe)" />
+  </svg>
+
+  <h2>Ejemplo 2 (sombra con feGaussianBlur + feOffset + feMerge)</h2>
+  <svg width="120" height="120" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <filter id="e2-dropShadow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" />
+      <feOffset dx="2" dy="4" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode />
+      </feMerge>
+    </filter>
+    <circle cx="60" cy="60" r="50" fill="green" filter="url(#e2-dropShadow)" />
+  </svg>
+
+  <h2>Ejemplo 3 (feImage)</h2>
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200"
+    height="200">
+    <defs>
+      <filter id="e3-image">
+        <feImage href="playa.png" />
+      </filter>
+    </defs>
+    <rect x="10%" y="10%" width="80%" height="80%" style="filter:url(#e3-image);">
+      <animate attributeName="width" from="10%" to="80%" dur="1s" begin="0" end="1"></animate>
+      <animate attributeName="width" from="80%" to="10%" dur="1s" begin="1" end="2"></animate>
+    </rect>
+    <text x="50" y="180" font-size="20">Esto es un Svg</text>
+  </svg>
+
+  <h2>Ejemplo 4 (feOffset + feGaussianBlur + feMerge)</h2>
+  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200">
+    <filter id="e4-feOffset" x="-40" y="-20" width="100" height="200">
+      <feOffset in="SourceGraphic" dx="60" dy="60" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <rect x="40" y="40" width="100" height="100" style="stroke:#000000; fill:green; filter:url(#e4-feOffset);" />
+    <rect x="40" y="40" width="100" height="100" style="stroke:#000000; fill:green;" />
+  </svg>
+
+  <h2>Ejemplo 7 (feDropShadow)</h2>
+  <svg viewBox="0 0 30 10" width="450" height="150" xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <filter id="e7-shadow">
+        <feDropShadow dx="0.2" dy="0.4" stdDeviation="0.2" />
+      </filter>
+      <filter id="e7-shadow2">
+        <feDropShadow dx="0" dy="0" stdDeviation="0.5" flood-color="green" />
+      </filter>
+      <filter id="e7-shadow3">
+        <feDropShadow dx="-0.8" dy="-0.8" stdDeviation="0" flood-color="green" flood-opacity="0.5" />
+      </filter>
+    </defs>
+    <circle cx="5" cy="50%" r="4" style="fill:green; filter:url(#e7-shadow);" />
+    <circle cx="15" cy="50%" r="4" style="fill:green; filter:url(#e7-shadow2);" />
+    <circle cx="25" cy="50%" r="4" style="fill:green; filter:url(#e7-shadow3);" />
+  </svg>
+
+  <h2>Ejemplo 8 (fePointLight en feSpecularLighting)</h2>
+  <svg width="200" height="200" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <filter id="e8-spotlight">
+        <feSpecularLighting result="spotlight" specularConstant="1.5" specularExponent="80" lighting-color="white">
+          <fePointLight x="50" y="50" z="220" />
+        </feSpecularLighting>
+        <feComposite in="SourceGraphic" in2="spotlight" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+      </filter>
+    </defs>
+    <image href="playa.png" x="10%" y="10%" width="80%" height="80%" style="filter:url(#e8-spotlight);" />
+  </svg>
+
+  <h2>feFlood simple y feBlend (multiply)</h2>
+  <svg width="460" height="180" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <filter id="flood-rojo" x="0" y="0" width="100%" height="100%">
+        <feFlood flood-color="red" flood-opacity="0.5" result="rojo" />
+        <feBlend in="SourceGraphic" in2="rojo" mode="normal" />
+      </filter>
+      <filter id="mezcla">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+        <feBlend in="SourceGraphic" in2="blur" mode="multiply" />
+      </filter>
+    </defs>
+    <rect x="20" y="30" width="120" height="120" fill="steelblue" filter="url(#flood-rojo)" />
+    <circle cx="300" cy="90" r="60" fill="orange" filter="url(#mezcla)" />
+  </svg>
+
+  <h2>Ejemplo 9 (feFlood + feBlend multiply sobre una imagen)</h2>
+  <svg width="200" height="200" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <filter id="e9-filtroverde">
+        <feFlood result="floodFill" x="0" y="0" width="100%" height="100%" flood-color="blue" flood-opacity="1" />
+        <feBlend in="SourceGraphic" in2="floodFill" mode="multiply" />
+      </filter>
+    </defs>
+    <image href="svgplaya.jpg" x="10%" y="10%" width="80%" height="80%" style="filter:url(#e9-filtroverde);" />
+  </svg>
+
+  <h2>Ejemplo 9b (feBlend con dos feImage: screen y multiply)</h2>
+  <svg width="800" height="400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <filter id="e9b-feBlend">
+        <feImage href="corazon.jpg" result="image2result" />
+        <feImage href="svgplaya.jpg" result="image1result" />
+        <feBlend in2="image1result" in="image2result" mode="screen" />
+      </filter>
+      <filter id="e9b-feBlendmultiply">
+        <feImage href="corazon.jpg" result="image2result" />
+        <feImage href="svgplaya.jpg" result="image1result" />
+        <feBlend in2="image1result" in="image2result" mode="multiply" />
+      </filter>
+    </defs>
+    <rect x="10" y="10" width="350" height="350" style="filter:url(#e9b-feBlend);"></rect>
+    <rect x="380" y="10" width="350" height="350" style="filter:url(#e9b-feBlendmultiply);"></rect>
+  </svg>
+
+  <h2>feTurbulence: ejemplo simple (nubes con fractalNoise)</h2>
+  <svg width="200" height="200" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <filter id="ruido">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" result="nubes" />
+      </filter>
+    </defs>
+    <rect width="200" height="200" filter="url(#ruido)" />
+  </svg>
+
+  <h2>feTurbulence + feDisplacementMap (agua)</h2>
+  <svg width="460" height="220" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <filter id="agua1">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="mapa" />
+        <feDisplacementMap in="SourceGraphic" in2="mapa" scale="15" />
+      </filter>
+      <filter id="agua-realista">
+        <feTurbulence type="turbulence" baseFrequency="0.01 0.05" numOctaves="3" seed="2" result="ruido" />
+        <feDisplacementMap in="SourceGraphic" in2="ruido" scale="20" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+    <image href="playa.png" x="5" y="10" width="220" height="165" filter="url(#agua1)" />
+    <image href="playa.png" x="235" y="10" width="220" height="165" filter="url(#agua-realista)" />
+  </svg>
+
+  <h2>Combinando turbulencia, desplazamiento y feBlend (agua brillante)</h2>
+  <svg width="240" height="190" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <filter id="agua-brillante">
+        <feTurbulence type="turbulence" baseFrequency="0.03" result="turb" />
+        <feDisplacementMap in="SourceGraphic" in2="turb" scale="15" result="dist" />
+        <feBlend in="dist" in2="SourceGraphic" mode="lighten" />
+      </filter>
+    </defs>
+    <image href="playa.png" x="10" y="10" width="220" height="165" filter="url(#agua-brillante)" />
+  </svg>
+
+  <h2>Ejemplo 10 (turbulencias)</h2>
+  <svg width="200" height="200" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+    <filter id="e10-displacementFilter">
+      <feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="2" result="turbulence" />
+      <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="50" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <circle cx="100" cy="100" r="100" style="filter:url(#e10-displacementFilter)" />
+  </svg>
+
+  <h2>Ejemplo 11 (turbulencias con feComposite out)</h2>
+  <svg width="200" height="200" viewBox="0 0 200 200" version="1.1" xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <radialGradient id="e11-star_grad">
+        <stop offset="0%" style="stop-color:#dffda5;" />
+        <stop offset="50%" style="stop-color:orange;" />
+        <stop offset="100%" style="stop-color:#eddfa6;" />
+      </radialGradient>
+      <filter id="e11-star_filter" x="0" y="0" width="100%" height="100%">
+        <feTurbulence baseFrequency="0.03, 0.02" seed="2" numOctaves="4" type="fractalNoise" stitchTiles="noStitch"
+          result="ripples" />
+        <feComposite result="comp" in="SourceGraphic" in2="ripples" operator="out" />
+      </filter>
+    </defs>
+    <rect x="1" y="1" width="200" height="200" fill="white" />
+    <circle cx="50%" cy="50%" r="35%" fill="url(#e11-star_grad)" style="filter:url(#e11-star_filter);" />
+  </svg>
+
+  <h2>feDisplacementMap: ejemplo práctico sencillo</h2>
+  <svg width="240" height="190" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <filter id="distorsion">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" result="mapa" />
+        <feDisplacementMap in="SourceGraphic" in2="mapa" scale="20" />
+      </filter>
+    </defs>
+    <image href="playa.png" x="10" y="10" width="220" height="165" filter="url(#distorsion)" />
+  </svg>
+  
+</body>
+
+</html>
