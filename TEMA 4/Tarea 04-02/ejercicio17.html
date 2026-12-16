@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 17</title>
+
+    <style>
+        .ejercicio16 p::first-line {
+            color: blue;
+        }
+
+        .ejercicio16 p::first-letter {
+            color: red;
+            font-size: 15px;
+        }
+
+        .ejercicio16 p.hola::after {
+            content: " Texto2";
+            color: green;
+        }
+
+        .ejercicio16 p.adios::after {
+            content: " Texto3";
+            color: yellow;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Ejercicio 17</h2>
+    <p>Ejercicio 17. Crea cuatro reglas para que los elementos p con la clase ejercicio16</p>
+
+    <div class="ejercicio16">
+        
+        <p>Texto1</p>
+        <p class="hola">hola</p>
+        <p class="adios">adios</p>
+
+    </div>
+
+</body>
+
+</html>
