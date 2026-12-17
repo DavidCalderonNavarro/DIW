@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 5</title>
+</head>
+
+<body>
+  <svg width="400" height="250">
+    <circle cx="30" cy="30" r="20" fill="red">
+      <animate id="a1" attributeName="cx" from="30" to="370" begin="0s" dur="2s" fill="freeze" />
+      <set attributeName="visibility" to="hidden" begin="a1.end" />
+    </circle>
+    <circle cx="30" cy="90" r="20" fill="blue">
+      <animate id="a2" attributeName="cx" from="30" to="370" begin="a1.end" dur="2s" fill="freeze" />
+      <set attributeName="visibility" to="hidden" begin="a2.end" />
+    </circle>
+    <circle cx="30" cy="150" r="20" fill="green">
+      <animate id="a3" attributeName="cx" from="30" to="370" begin="a2.end" dur="2s" fill="freeze" />
+      <set attributeName="visibility" to="hidden" begin="a3.end" />
+    </circle>
+    <circle cx="30" cy="210" r="20" fill="orange">
+      <animate id="a4" attributeName="cx" from="30" to="370" begin="a3.end" dur="2s" fill="freeze" />
+      <set attributeName="visibility" to="hidden" begin="a4.end" />
+    </circle>
+  </svg>
+</body>
+
+</html>

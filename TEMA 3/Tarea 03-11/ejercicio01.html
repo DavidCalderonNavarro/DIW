@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 1</title>
+</head>
+
+<body>
+  <h2>Ejemplo 1</h2>
+  <svg viewBox="0 0 200 100" width="200" height="200">
+    <path fill="none" stroke="lightgrey" d="M20,50 C20,-50 180,150 180,50 C180-50 20,150 20,50 z" />
+    <a href="https://es.wikipedia.org/wiki/Wikipedia:Portada">
+      <circle r="5" fill="red">
+        <animateMotion dur="10s" repeatCount="indefinite" path="M20,50 C20,-50 180,150 180,50 C180-50 20,150 20,50 z" />
+      </circle>
+    </a>
+  </svg>
+
+  <h2>Ejemplo 2</h2>
+  <svg width="120" height="120" viewBox="0 0 120 120">
+    <rect x="10" y="35" height="15" width="0">
+      <animate id="rectangulo1" attributeName="width" to="100" dur="8s" fill="freeze" begin="2s" />
+    </rect>
+    <rect x="35" y="60" height="15" width="0">
+      <animate id="rectangulo2" attributeName="width" to="75" dur="6s" fill="freeze" begin="rectangulo1.end" />
+    </rect>
+    <rect x="60" y="85" height="15" width="0">
+      <animate id="rectangulo3" attributeName="width" to="50" dur="4s" fill="freeze" begin="rectangulo2.begin" />
+    </rect>
+  </svg>
+
+  <h2>Ejemplo 3</h2>
+  <svg width="120" height="120" viewBox="0 0 120 120">
+    <rect x="10" y="35" height="15" width="0">
+      <animate attributeName="width" from="0" to="100" dur="8s" fill="freeze" begin="startButton.click" />
+    </rect>
+    <rect id="startButton" style="cursor:pointer" x="19.5" y="62.5" rx="5" height="25" width="80" fill="#EFEFEF"
+      stroke="black" />
+    <text x="60" y="80" text-anchor="middle" style="pointer-events:none">Click me.</text>
+  </svg>
+
+  <h2>Ejemplo 4</h2>
+  <svg width="270" height="290">
+    <rect x="10" y="10" width="80" height="60" fill="yellow" stroke="navy" stroke-width="3">
+      <animate id="r1" attributeName="x" values="10;170;10" dur="2s" begin="0s;r4.end+2s" />
+    </rect>
+    <rect x="10" y="80" width="80" height="60" fill="red" stroke="navy" stroke-width="3">
+      <animate id="r2" attributeName="x" values="10;170;10" dur="2s" begin="r1.end" />
+    </rect>
+    <rect x="10" y="150" width="80" height="60" fill="green" stroke="navy" stroke-width="3">
+      <animate id="r3" attributeName="x" values="10;170;10" dur="2s" begin="r2.end" />
+    </rect>
+    <rect x="10" y="220" width="80" height="60" fill="blue" stroke="navy" stroke-width="3">
+      <animate id="r4" attributeName="x" values="10;170;10" dur="2s" begin="r3.end" />
+    </rect>
+  </svg>
+
+  <h2>Ejemplo 5</h2>
+  <svg viewBox="0 0 200 200" width="200" height="200">
+    <circle cx="100" cy="100" r="100" onclick="alert('You have clicked the circle.')" />
+  </svg>
+
+  <h2>Ejemplo 6</h2>
+  <svg width="420" height="100">
+    <rect x="10" y="10" width="100" height="80" fill="orange" onclick="changerect(evt)" />
+  </svg>
+  <script>
+    function changerect(evt) {
+      const obj = evt.target;
+      obj.style.opacity = 0.3;
+      obj.setAttribute("x", 300);
+    }
+  </script>
+
+  <h2>Ejemplo 7</h2>
+  <svg width="300" height="150">
+    <circle id="c7" cx="80" cy="100" r="40" fill="tomato" />
+    <rect id="r7" x="150" y="60" width="80" height="80" fill="steelblue" />
+  </svg>
+  <script>
+    const circle = document.getElementById("c7");
+    const rect7 = document.getElementById("r7");
+    circle.addEventListener("click", () => circle.setAttribute("fill", "gold"));
+    rect7.addEventListener("mouseover", () => rect7.setAttribute("x", parseInt(rect7.getAttribute("x")) + 10));
+    let grow = true;
+    setInterval(() => {
+      let r = circle.r.baseVal.value;
+      if (grow) r++; else r--;
+      if (r > 50) grow = false;
+      if (r < 30) grow = true;
+      circle.r.baseVal.value = r;
+    }, 30);
+  </script>
+
+  <h2>Ejemplo 8</h2>
+  <svg viewBox="0 0 100 100" height="300" style="background:grey">
+    <rect id="rect8" width="50" height="50" fill="indigo" transform="translate(50 50)" />
+  </svg>
+  <p>Valor de X: <input id="tx" type="range" min="-25" max="75" value="50"></p>
+  <p>Valor de Y: <input id="ty" type="range" min="-25" max="75" value="50"></p>
+  <output id="o8"></output>
+  <script>
+    const update8 = () => {
+      o8.value = `${tx.value} ${ty.value}`;
+      rect8.setAttribute("transform", `translate(${tx.value} ${ty.value})`);
+    };
+    tx.addEventListener("input", update8);
+    ty.addEventListener("input", update8);
+  </script>
+
+  <h2>Ejemplo 9</h2>
+  <svg viewBox="0 0 100 100" height="300" style="background:grey">
+    <rect id="rect9" width="50" height="50" fill="indigo" transform="rotate(45 50 50)" />
+  </svg>
+  <p>Ángulo de rotación: <input id="a" type="range" min="0" max="360" value="45"></p>
+  <p>Valor de X: <input id="rx" type="range" min="0" max="50" value="50"></p>
+  <p>Valor de Y: <input id="ry" type="range" min="0" max="50" value="50"></p>
+  <output id="o9"></output>
+  <script>
+    const update9 = () => {
+      o9.value = `${a.value} ${rx.value} ${ry.value}`;
+      rect9.setAttribute("transform", `rotate(${a.value} ${rx.value} ${ry.value})`);
+    };
+    a.addEventListener("input", update9);
+    rx.addEventListener("input", update9);
+    ry.addEventListener("input", update9);
+  </script>
+
+  <h2>Ejemplo 10</h2>
+  <svg viewBox="0 0 100 100" height="300" style="background:grey">
+    <rect id="rect10" width="50" height="50" fill="indigo" transform="scale(1)" />
+  </svg>
+  <p>Escala: <input id="s" type="range" min="0" max="2" step="0.1" value="1"></p>
+  <output id="o10"></output>
+  <script>
+    s.addEventListener("input", () => {
+      o10.value = s.value;
+      rect10.setAttribute("transform", `scale(${s.value})`);
+    });
+  </script>
+
+  <h2>Ejemplo 11</h2>
+  <svg viewBox="0 0 300 300" height="300" style="background:grey">
+    <rect id="rect11" x="50" y="50" width="150" height="150" fill="indigo" />
+  </svg>
+  <p>Valor de SkewX: <input id="sx" type="range" min="0" max="50" value="0"></p>
+  <p>Valor de SkewY: <input id="sy" type="range" min="0" max="50" value="0"></p>
+  <output id="o11"></output>
+  <script>
+    const update11 = () => {
+      o11.value = `${sx.value} ${sy.value}`;
+      rect11.setAttribute("transform", `skewX(${sx.value}) skewY(${sy.value})`);
+    };
+    sx.addEventListener("input", update11);
+    sy.addEventListener("input", update11);
+  </script>
+</body>
+
+</html>

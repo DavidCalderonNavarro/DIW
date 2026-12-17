@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 8</title>
+</head>
+
+<body>
+  <svg id="dibujo" viewBox="-25 -25 50 35" width="600" height="420">
+    <path fill="none" stroke="lightgrey" stroke-width="0.3"
+      d="M -3 -7 C -2 -9 3 -11 6 -6 C 9 0 6 4 -8 -2 C -20 -11 -4.6667 -13.3333 -2 -16 C 9 -21 11 -13 17 1" />
+    <circle r="1.5" fill="red">
+      <animateMotion dur="6s" repeatCount="indefinite"
+        path="M -3 -7 C -2 -9 3 -11 6 -6 C 9 0 6 4 -8 -2 C -20 -11 -4.6667 -13.3333 -2 -16 C 9 -21 11 -13 17 1" />
+    </circle>
+  </svg>
+  <script>
+    dibujo.pauseAnimations();
+    dibujo.addEventListener("click", () => dibujo.unpauseAnimations());
+    dibujo.addEventListener("dblclick", () => dibujo.pauseAnimations());
+  </script>
+</body>
+
+</html>
